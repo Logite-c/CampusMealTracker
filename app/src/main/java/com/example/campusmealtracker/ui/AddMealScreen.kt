@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -295,6 +296,12 @@ fun AddMealScreen(
                                 .testTag("grams_input")
                         )
                     }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = "음식 카드를 터치하면 섭취량(g)을 직접 조절해 담을 수 있습니다.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     Spacer(Modifier.height(8.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(categories) { cat ->
@@ -328,11 +335,22 @@ fun AddMealScreen(
         }
 
         items(filteredFoods, key = { it.id }) { food ->
+            val isSelected = selectedFood?.id == food.id
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag("food_item_${food.id}"),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    .testTag("food_item_${food.id}")
+                    .clickable {
+                        selectedFood = food
+                        gramsInput = food.servingGrams.toString()
+                    },
+                colors = CardDefaults.cardColors(
+                    containerColor = if (isSelected) {
+                        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
+                    } else {
+                        MaterialTheme.colorScheme.surface
+                    }
+                )
             ) {
                 Row(
                     modifier = Modifier
