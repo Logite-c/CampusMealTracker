@@ -1,7 +1,8 @@
 # 캠퍼스 식단 관리 (`CampusMealTracker`)
 
 > **2026-2학기 모바일소프트웨어 기말 프로젝트 (12조: 권기윤, 신승연)**  
-> Jetpack Compose와 Room 기반의 학생 식당 개인 식단 · 영양 균형 관리 Android 애플리케이션
+> Jetpack Compose와 Room 기반의 학생 식당 개인 식단 · 영양 균형 관리 Android 애플리케이션  
+> **시연 영상 (YouTube)**: https://youtu.be/AeqxtJPkTTU
 
 ---
 
@@ -98,7 +99,7 @@
    > *"OpenJDK 17 + Android SDK 35 환경에서 `testDebugUnitTest`, `assembleDebug`, `assembleDebugAndroidTest`를 실행해 20개 전체 로컬 테스트와 APK 생성이 오류 없이 통과하는지 검증해줘."*
    - 결과: `app-debug.apk` 및 `app-debug-androidTest.apk` 빌드 및 20/20 테스트 통과 확인
 
-### 신승연 — Material 3 UI/UX, 사진 저장 흐름, 1달 분석 시각화, 데모/문서
+### 신승연 (2024112182) — Material 3 UI/UX, 사진 저장 흐름, 1달 분석 시각화, 데모/문서
 1. **Material 3 캠퍼스 테마 및 3개 하단 탭 네비게이션 구성**
    > *"따뜻한 캠퍼스 톤의 Material 3 컬러 테마(`CampusMealTheme`)와 3개 하단 탭(식사 목록, 음식 입력, 식사 분석)을 구성하고, 상단에 공공데이터 출처 배너(`DataSourceBanner`)와 `데모 채우기` 버튼을 배치해줘."*
    - 결과: `Theme.kt`, `CampusMealApp.kt`, `DataSourceBanner` 구현
